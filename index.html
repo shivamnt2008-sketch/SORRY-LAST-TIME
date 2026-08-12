@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Nandini ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    background:#030305;
+    color:white;
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+}
+
+/* =====================================================
+   CINEMATIC BACKGROUND
+===================================================== */
+
+.scene{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            #241d29 0%,
+            #0d0b10 42%,
+            #030305 80%
+        );
+
+    transition:
+        background 2s ease;
+}
+
+/* soft light */
+
+.scene::before{
+    content:"";
+
+    position:absolute;
+
+    width:600px;
+    height:600px;
+
+    left:50%;
+    top:45%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,160,195,.08),
+            transparent 68%
+        );
+
+    filter:blur(30px);
+
+    animation:
+        breatheLight 5s infinite ease-in-out;
+}
+
+@keyframes breatheLight{
+
+    0%,100%{
+        transform:
+            translate(-50%,-50%)
+            scale(.8);
+    }
+
+    50%{
+        transform:
+            translate(-50%,-50%)
+            scale(1.15);
+    }
+}
+
+
+/* =====================================================
+   GRAIN
+===================================================== */
+
+.grain{
+
+    position:absolute;
+
+    inset:-50%;
+
+    pointer-events:none;
+
+    opacity:.06;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            rgba(255,255,255,.2) 0 1px,
+            transparent 1px 4px
+        );
+
+    animation:
+        grain .2s steps(2) infinite;
+
+}
+
+@keyframes grain{
+
+    0%{
+        transform:translate(0,0);
+    }
+
+    25%{
+        transform:translate(2%,-1%);
+    }
+
+    50%{
+        transform:translate(-1%,2%);
+    }
+
+    75%{
+        transform:translate(1%,1%);
+    }
+
+    100%{
+        transform:translate(-2%,-1%);
+    }
+
+}
+
+
+/* =====================================================
+   TOP CINEMA BAR
+===================================================== */
+
+.bar{
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:42px;
+
+    background:#000;
+
+    z-index:50;
+}
+
+.bar.bottom{
+    top:auto;
+    bottom:0;
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+.start{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:100;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    background:#030305;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+
+}
+
+.start.hide{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+}
+
+.start-content{
+
+    width:min(90%,600px);
+
+}
+
+.start-small{
+
+    color:#77717d;
+
+    font-size:10px;
+
+    letter-spacing:6px;
+
+    margin-bottom:20px;
+
+}
+
+.start-title{
+
+    font-size:
+        clamp(45px,9vw,90px);
+
+    font-weight:900;
+
+    line-height:.9;
+
+    letter-spacing:-5px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #fff,
+            #ffc5da,
+            #d1c6ff
+        );
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    color:transparent;
+
+}
+
+.start-sub{
+
+    margin-top:22px;
+
+    color:#8d8791;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+}
+
+.start-btn{
+
+    margin-top:32px;
+
+    padding:15px 30px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#fff;
+
+    color:#17131a;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.start-btn:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.04);
+
+    box-shadow:
+        0 15px 40px
+        rgba(255,255,255,.12);
+
+}
+
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.content{
+
+    position:relative;
+
+    z-index:10;
+
+    width:min(90%,650px);
+
+    text-align:center;
+
+}
+
+
+/* =====================================================
+   TEXT
+===================================================== */
+
+.label{
+
+    font-size:9px;
+
+    letter-spacing:6px;
+
+    color:#77717d;
+
+    margin-bottom:20px;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    transition:.8s;
+
+}
+
+.label.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+.title{
+
+    font-size:
+        clamp(35px,7vw,70px);
+
+    font-weight:900;
+
+    letter-spacing:-3px;
+
+    line-height:1;
+
+    opacity:0;
+
+    transform:
+        translateY(25px)
+        scale(.95);
+
+    transition:
+        1s cubic-bezier(.16,1,.3,1);
+
+}
+
+.title.show{
+
+    opacity:1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+}
+
+
+.subtitle{
+
+    margin-top:15px;
+
+    color:#918a95;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    transition:1s .2s;
+
+}
+
+.subtitle.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+/* =====================================================
+   LETTER
+===================================================== */
+
+.letter{
+
+    display:none;
+
+    width:min(90%,500px);
+
+    margin:auto;
+
+    text-align:center;
+
+}
+
+.letter.active{
+
+    display:block;
+
+    animation:
+        letterIn 1.2s
+        cubic-bezier(.16,1,.3,1);
+
+}
+
+@keyframes letterIn{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(30px)
+            scale(.95);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+.line{
+
+    margin-bottom:18px;
+
+    font-size:
+        clamp(17px,4vw,23px);
+
+    line-height:1.6;
+
+    color:#eee9ef;
+
+}
+
+.line.emotional{
+
+    font-size:
+        clamp(21px,5vw,30px);
+
+    font-weight:700;
+
+    color:white;
+
+}
+
+.line.highlight{
+
+    color:#ffc3d8;
+
+    font-weight:700;
+
+}
+
+
+/* =====================================================
+   MEMORY CARDS
+===================================================== */
+
+.memories{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+.memory{
+
+    position:absolute;
+
+    width:150px;
+
+    padding:17px 13px;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.12),
+            rgba(255,255,255,.04)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    backdrop-filter:blur(12px);
+
+    color:#a9a1ab;
+
+    font-size:11px;
+
+    line-height:1.5;
+
+    opacity:0;
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,.3);
+
+}
+
+.memory:nth-child(1){
+
+    left:7%;
+    top:25%;
+
+    transform:rotate(-8deg);
+
+}
+
+.memory:nth-child(2){
+
+    right:7%;
+    top:31%;
+
+    transform:rotate(7deg);
+
+}
+
+.memory:nth-child(3){
+
+    left:12%;
+    bottom:25%;
+
+    transform:rotate(6deg);
+
+}
+
+.memory:nth-child(4){
+
+    right:10%;
+    bottom:23%;
+
+    transform:rotate(-7deg);
+
+}
+
+.memories.show .memory{
+
+    animation:
+        memoryFloat 6s
+        ease-in-out infinite;
+
+    opacity:.8;
+
+}
+
+.memories.show .memory:nth-child(2){
+
+    animation-delay:1s;
+
+}
+
+.memories.show .memory:nth-child(3){
+
+    animation-delay:2s;
+
+}
+
+.memories.show .memory:nth-child(4){
+
+    animation-delay:3s;
+
+}
+
+@keyframes memoryFloat{
+
+    0%,100%{
+
+        transform:
+            translateY(0)
+            rotate(var(--rotation));
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-14px)
+            rotate(var(--rotation));
+
+    }
+
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.action{
+
+    margin-top:30px;
+
+    padding:14px 27px;
+
+    border-radius:40px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    background:
+        rgba(255,255,255,.08);
+
+    color:white;
+
+    cursor:pointer;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    transition:.5s;
+
+}
+
+.action.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.action:hover{
+
+    background:
+        rgba(255,255,255,.15);
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+/* =====================================================
+   HEART
+===================================================== */
+
+.heart{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%)
+        scale(0);
+
+    font-size:60px;
+
+    opacity:0;
+
+    z-index:30;
+
+}
+
+.heart.show{
+
+    animation:
+        heartFinal 4s
+        cubic-bezier(.16,1,.3,1)
+        forwards;
+
+}
+
+@keyframes heartFinal{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+            translate(-50%,-50%)
+            scale(.2);
+
+        filter:
+            drop-shadow(
+                0 0 0
+                rgba(255,120,170,0)
+            );
+
+    }
+
+    20%{
+
+        opacity:1;
+
+        transform:
+            translate(-50%,-50%)
+            scale(1);
+
+    }
+
+    50%{
+
+        transform:
+            translate(-50%,-50%)
+            scale(1.15);
+
+        filter:
+            drop-shadow(
+                0 0 35px
+                rgba(255,120,170,.7)
+            );
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            translate(-50%,-50%)
+            scale(1.5);
+
+    }
+
+}
+
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+.particle{
+
+    position:fixed;
+
+    pointer-events:none;
+
+    z-index:40;
+
+    font-size:18px;
+
+    animation:
+        particleUp 3s
+        ease-out
+        forwards;
+
+}
+
+@keyframes particleUp{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+            translate(0,0)
+            scale(.3);
+
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            translate(
+                var(--x),
+                var(--y)
+            )
+            rotate(var(--r))
+            scale(1.2);
+
+    }
+
+}
+
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+.final{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:200;
+
+    background:#000;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+        opacity 1.5s;
+
+}
+
+.final.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.final-content{
+
+    opacity:0;
+
+    transform:
+        scale(.8)
+        translateY(20px);
+
+    transition:
+        1.5s
+        cubic-bezier(.16,1,.3,1);
+
+}
+
+.final.show .final-content{
+
+    opacity:1;
+
+    transform:
+        scale(1)
+        translateY(0);
+
+}
+
+.final-name{
+
+    font-size:
+        clamp(40px,8vw,80px);
+
+    font-weight:900;
+
+    letter-spacing:-4px;
+
+}
+
+.final-text{
+
+    margin-top:20px;
+
+    color:#8d8791;
+
+    font-size:13px;
+
+}
+
+.final-heart{
+
+    margin-top:25px;
+
+    font-size:35px;
+
+    animation:
+        heartbeat 1.2s
+        infinite;
+
+}
+
+@keyframes heartbeat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:650px){
+
+    .memory{
+
+        width:120px;
+
+        font-size:9px;
+
+    }
+
+    .memory:nth-child(1){
+        left:2%;
+        top:22%;
+    }
+
+    .memory:nth-child(2){
+        right:2%;
+        top:25%;
+    }
+
+    .memory:nth-child(3){
+        left:2%;
+        bottom:20%;
+    }
+
+    .memory:nth-child(4){
+        right:2%;
+        bottom:20%;
+    }
+
+    .content{
+
+        width:88%;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="scene" id="scene">
+
+    <div class="grain"></div>
+
+    <div class="bar"></div>
+    <div class="bar bottom"></div>
+
+
+    <!-- START -->
+
+    <div class="start" id="start">
+
+        <div class="start-content">
+
+            <div class="start-small">
+                ONE MORE THING
+            </div>
+
+            <div class="start-title">
+                FOR<br>NANDINI
+            </div>
+
+            <div class="start-sub">
+                kuch kehna tha...<br>
+                properly.
+            </div>
+
+            <button
+                class="start-btn"
+                id="startBtn">
+
+                Continue
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MEMORIES -->
+
+    <div
+        class="memories"
+        id="memories">
+
+        <div
+            class="memory"
+            style="--rotation:-8deg">
+
+            Good moments<br>
+            worth remembering.
+
+        </div>
+
+        <div
+            class="memory"
+            style="--rotation:7deg">
+
+            Random laughs<br>
+            and stupid talks.
+
+        </div>
+
+        <div
+            class="memory"
+            style="--rotation:6deg">
+
+            Little moments<br>
+            that mattered.
+
+        </div>
+
+        <div
+            class="memory"
+            style="--rotation:-7deg">
+
+            Things I never<br>
+            wanted to ruin.
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="content">
+
+        <div
+            class="label"
+            id="label">
+
+            JUST ONE THING
+
+        </div>
+
+        <div
+            class="title"
+            id="title">
+
+            Nandini...
+
+        </div>
+
+        <div
+            class="subtitle"
+            id="subtitle">
+
+            Mujhe nahi pata tum abhi mujhse
+            baat karna chahti ho ya nahi...
+
+        </div>
+
+
+        <!-- LETTER -->
+
+        <div
+            class="letter"
+            id="letter">
+
+            <div class="line">
+                Mujhe nahi pata tum abhi mujhse
+                baat karna chahti ho ya nahi...
+            </div>
+
+            <div class="line">
+                Aur main tumhe force bhi nahi karna chahta.
+            </div>
+
+            <div class="line emotional">
+                Bas ek baat dil se kehni thi...
+            </div>
+
+            <div class="line emotional">
+                Mujhse galti hui.
+            </div>
+
+            <div class="line highlight">
+                Sorry for everything...
+            </div>
+
+            <div class="line">
+                Jo bhi maine kiya, jo bhi kaha,
+                aur jis bhi baat se tumhe hurt hua.
+            </div>
+
+            <div class="line emotional">
+                I'm genuinely sorry.
+            </div>
+
+            <div class="line">
+                I know sirf sorry bolne se
+                sab instantly theek nahi hota...
+            </div>
+
+            <div class="line highlight">
+                But I really mean it.
+            </div>
+
+            <div class="line">
+                Jab bhi tumhara gussa thoda kam ho...
+            </div>
+
+            <div class="line">
+                bas itna yaad rakhna —
+                I never wanted to hurt you.
+            </div>
+
+            <div class="line">
+                Take your time.
+            </div>
+
+            <div class="line emotional highlight">
+                And... sorry, Nandini. ❤️
+            </div>
+
+        </div>
+
+
+        <button
+            class="action"
+            id="sorryBtn">
+
+            ❤️ Read my last sorry
+
+        </button>
+
+    </div>
+
+
+    <!-- HEART -->
+
+    <div
+        class="heart"
+        id="heart">
+
+        ❤️
+
+    </div>
+
+
+    <!-- FINAL -->
+
+    <div
+        class="final"
+        id="final">
+
+        <div class="final-content">
+
+            <div class="final-name">
+                Take care, Nandini.
+            </div>
+
+            <div class="final-text">
+                No pressure. No excuses.<br>
+                Just a genuine sorry.
+            </div>
+
+            <div class="final-heart">
+                ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const start =
+    document.getElementById("start");
+
+const startBtn =
+    document.getElementById("startBtn");
+
+const label =
+    document.getElementById("label");
+
+const title =
+    document.getElementById("title");
+
+const subtitle =
+    document.getElementById("subtitle");
+
+const memories =
+    document.getElementById("memories");
+
+const letter =
+    document.getElementById("letter");
+
+const sorryBtn =
+    document.getElementById("sorryBtn");
+
+const heart =
+    document.getElementById("heart");
+
+const final =
+    document.getElementById("final");
+
+
+/* =====================================================
+   START
+===================================================== */
+
+startBtn.addEventListener(
+    "click",
+    async()=>{
+
+        start.classList.add("hide");
+
+        await wait(700);
+
+        label.classList.add("show");
+
+        await wait(500);
+
+        title.classList.add("show");
+
+        await wait(800);
+
+        subtitle.classList.add("show");
+
+        memories.classList.add("show");
+
+        await wait(3000);
+
+        subtitle.classList.remove("show");
+
+        title.classList.remove("show");
+
+        label.classList.remove("show");
+
+        await wait(900);
+
+        showLetter();
+
+    }
+);
+
+
+/* =====================================================
+   SHOW LETTER
+===================================================== */
+
+async function showLetter(){
+
+    memories.classList.remove("show");
+
+    letter.classList.add("active");
+
+    await wait(1800);
+
+    sorryBtn.classList.add("show");
+
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+sorryBtn.addEventListener(
+    "click",
+    async()=>{
+
+        sorryBtn.classList.remove("show");
+
+        await wait(500);
+
+        letter.style.transition =
+            "opacity 1.5s ease";
+
+        letter.style.opacity="0";
+
+        await wait(1600);
+
+        letter.style.display="none";
+
+        createParticles();
+
+        heart.classList.add("show");
+
+        await wait(3000);
+
+        final.classList.add("show");
+
+    }
+);
+
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+function createParticles(){
+
+    const symbols=[
+        "❤️",
+        "♡",
+        "✦",
+        "·"
+    ];
+
+    for(let i=0;i<35;i++){
+
+        const p =
+            document.createElement("div");
+
+        p.className="particle";
+
+        p.textContent =
+            symbols[
+                Math.floor(
+                    Math.random()*
+                    symbols.length
+                )
+            ];
+
+        p.style.left =
+            (45+
+            Math.random()*10)+"%";
+
+        p.style.top =
+            (50+
+            Math.random()*15)+"%";
+
+        p.style.setProperty(
+            "--x",
+            (-250+
+            Math.random()*500)+"px"
+        );
+
+        p.style.setProperty(
+            "--y",
+            (-150-
+            Math.random()*400)+"px"
+        );
+
+        p.style.setProperty(
+            "--r",
+            (-180+
+            Math.random()*360)+"deg"
+        );
+
+        document.body.appendChild(p);
+
+        setTimeout(
+            ()=>p.remove(),
+            3200
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   WAIT
+===================================================== */
+
+function wait(ms){
+
+    return new Promise(
+        resolve =>
+            setTimeout(resolve,ms)
+    );
+
+}
+
+</script>
+
+</body>
+</html>
